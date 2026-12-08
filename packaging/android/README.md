@@ -65,7 +65,7 @@ version; then give the next release a new minor version.
 
 The toolchain, all of it needed:
 
-- **.NET 10 SDK** and the workload: `dotnet workload install maui-android --version 10.0.403` (the workload set whose
+- **.NET 10 SDK** and the workload: `dotnet workload install maui-android --version 10.0.404` (the workload set whose
   `maui-android` is 10.0.110, the version the MAUI packages in `Directory.Packages.props` are held at; CI and the
   release install the same one).
 - **A Temurin 21 JDK** (Eclipse Adoptium). Not the Microsoft build of OpenJDK: its version string

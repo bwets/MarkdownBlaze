@@ -7,8 +7,8 @@ requested when a document contains code, a formula or a diagram). Nothing here i
 | Library | Version | Licence | Files | Upstream |
 |---|---|---|---|---|
 | highlight.js | 11.12.0 | BSD-3-Clause | `highlight/highlight.min.js` | <https://github.com/highlightjs/highlight.js> |
-| Mermaid | 12.1.0 | MIT | `mermaid/mermaid.min.js` | <https://github.com/mermaid-js/mermaid> |
-| KaTeX | 0.19.0 | MIT | `katex/katex.min.js`, `katex/katex.min.css`, `katex/fonts/*.woff2` | <https://github.com/KaTeX/KaTeX> |
+| Mermaid | 12.4.1 | MIT | `mermaid/mermaid.min.js` | <https://github.com/mermaid-js/mermaid> |
+| KaTeX | 0.19.1 | MIT | `katex/katex.min.js`, `katex/katex.min.css`, `katex/fonts/*.woff2` | <https://github.com/KaTeX/KaTeX> |
 
 Licence texts are in [`THIRD-PARTY-NOTICES.md`](../../../../THIRD-PARTY-NOTICES.md) at the repository root,
 which also ships with the app.
@@ -21,9 +21,9 @@ which also ships with the app.
   (the core with the common languages) followed by every `languages/*.min.js` (193 grammars), each
   preceded by a newline, so that any fenced language is highlighted without a per-language download.
   The upstream CDN file on its own would highlight only the common languages.
-- **Mermaid** — <https://cdn.jsdelivr.net/npm/mermaid@12.1.0/dist/mermaid.min.js>, unchanged. The
+- **Mermaid** — <https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js>, unchanged. The
   file is a single bundle that includes Mermaid's own dependencies.
-- **KaTeX** — <https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.js>, `.../katex.min.css` and the
+- **KaTeX** — <https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js>, `.../katex.min.css` and the
   `.woff2` fonts under `.../fonts/`, unchanged. The stylesheet also names `.woff` and `.ttf`
   fallbacks; they are not shipped because WebView2 uses the `.woff2`. `katex.min.css` refers to
   its fonts as `fonts/<name>`, relative to the stylesheet, which is why the folder layout is kept.

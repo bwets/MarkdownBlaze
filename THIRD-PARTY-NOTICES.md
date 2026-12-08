@@ -9,14 +9,14 @@ and release.
 | Component | Version | Licence | What it is used for |
 |---|---|---|---|
 | [highlight.js](#highlightjs) | 11.12.0 | BSD-3-Clause | syntax highlighting in code blocks |
-| [Mermaid](#mermaid) | 12.1.0 | MIT | diagrams |
-| [KaTeX](#katex) | 0.19.0 | MIT | mathematics |
+| [Mermaid](#mermaid) | 12.4.1 | MIT | diagrams |
+| [KaTeX](#katex) | 0.19.1 | MIT | mathematics |
 | [Latin Modern Roman](#latin-modern-roman) | 2.004 | GUST Font License | the typeface of the Academic document theme |
 | [Markdig](#markdig) | 1.6.0 | BSD-2-Clause | Markdown parsing |
-| [Microsoft Fluent UI Blazor](#microsoft-fluent-ui-blazor) | 5.0.1 | MIT | the application's interface components |
-| [PhotinoX](#photinox) | 5.4.1 | Apache-2.0 | the native window and the web view host |
-| [HtmlSanitizer](#htmlsanitizer) | 11.0.16 | MIT | sanitising the rendered document |
-| [AngleSharp](#anglesharp) and AngleSharp.Css | 1.9.1 / 1.3.2 | MIT | HTML and CSS parsing for the sanitiser |
+| [Microsoft Fluent UI Blazor](#microsoft-fluent-ui-blazor) | 5.1.0 | MIT | the application's interface components |
+| [PhotinoX](#photinox) | 5.6.0 | Apache-2.0 | the native window and the web view host |
+| [HtmlSanitizer](#htmlsanitizer) | 11.0.75 | MIT | sanitising the rendered document |
+| [AngleSharp](#anglesharp) and AngleSharp.Css | 1.11.0 / 1.6.0 | MIT | HTML and CSS parsing for the sanitiser |
 | [.NET MAUI](#net-maui-and-the-xamarinandroid-bindings) | 10.0.110 | MIT | the Android app's host (Android only) |
 | [AndroidX libraries](#androidx-glide-and-gson) | 1.x to 2.x (see below) | Apache-2.0 | Android's support libraries, which MAUI builds on (Android only) |
 | [Glide](#androidx-glide-and-gson) | 4.16.0 | BSD-2-Clause, MIT and Apache-2.0 | image loading inside MAUI (Android only) |
@@ -71,11 +71,11 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## Mermaid
 
-Version 12.1.0, <https://github.com/mermaid-js/mermaid>. `wwwroot/vendor/mermaid/mermaid.min.js`. Licence: MIT.
+Version 12.4.1, <https://github.com/mermaid-js/mermaid>. `wwwroot/vendor/mermaid/mermaid.min.js`. Licence: MIT.
 
 The minified file is a single bundle that also contains Mermaid's own runtime dependencies (D3, DOMPurify,
 dagre-d3-es, Cytoscape, Chevrotain, dayjs, khroma, marked, roughjs, stylis, ts-dedent, uuid, es-toolkit and
-others; see the `dependencies` of `mermaid@12.1.0` on npm). They are under their own, permissive
+others; see the `dependencies` of `mermaid@12.4.1` on npm). They are under their own, permissive
 licences (the DOMPurify header inside the file says "Apache license 2.0 and Mozilla Public License 2.0").
 Their individual notices are not reproduced here.
 
@@ -108,7 +108,7 @@ SOFTWARE.
 
 ## KaTeX
 
-Version 0.19.0, <https://github.com/KaTeX/KaTeX>. `wwwroot/vendor/katex/` (script, stylesheet and the
+Version 0.19.1, <https://github.com/KaTeX/KaTeX>. `wwwroot/vendor/katex/` (script, stylesheet and the
 KaTeX fonts). Licence: MIT.
 
 ```text
@@ -213,7 +213,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## Microsoft Fluent UI Blazor
 
-Version 5.0.1, <https://github.com/microsoft/fluentui-blazor>, NuGet package
+Version 5.1.0, <https://github.com/microsoft/fluentui-blazor>, NuGet package
 `Microsoft.FluentUI.AspNetCore.Components`. Licence: MIT.
 
 ```text
@@ -245,7 +245,7 @@ Version 5.0.1, <https://github.com/microsoft/fluentui-blazor>, NuGet package
 
 ## PhotinoX
 
-Version 5.4.1. NuGet packages `PhotinoX`, `PhotinoX.Blazor`, `PhotinoX.App` and `PhotinoX.Native`
+Version 5.6.0. NuGet packages `PhotinoX`, `PhotinoX.Blazor`, `PhotinoX.App` and `PhotinoX.Native`
 (<https://github.com/ivanvoyager/PhotinoX>, <https://github.com/ivanvoyager/PhotinoX.Blazor>,
 <https://github.com/ivanvoyager/PhotinoX.App>, <https://github.com/ivanvoyager/PhotinoX.Native>), a maintained fork of
 Photino.NET by TryPhotino. Package copyright: Copyright (c) ivanvoyager, TryPhotino 2026. Licence:
@@ -461,7 +461,7 @@ Apache-2.0. The four repositories publish the same licence text, reproduced once
 
 ## HtmlSanitizer
 
-Version 11.0.16, <https://github.com/mganss/HtmlSanitizer>, NuGet package `HtmlSanitizer`. Licence: MIT.
+Version 11.0.75, <https://github.com/mganss/HtmlSanitizer>, NuGet package `HtmlSanitizer`. Licence: MIT.
 
 ```text
 The MIT License (MIT)
@@ -492,7 +492,7 @@ SOFTWARE.
 
 ## AngleSharp
 
-AngleSharp 1.9.1 (<https://github.com/AngleSharp/AngleSharp>), a dependency of HtmlSanitizer. Licence: MIT.
+AngleSharp 1.11.0 (<https://github.com/AngleSharp/AngleSharp>), a dependency of HtmlSanitizer. Licence: MIT.
 
 ```text
 The MIT License (MIT)
@@ -524,7 +524,7 @@ SOFTWARE.
 
 ## AngleSharp.Css
 
-AngleSharp.Css 1.3.2 (<https://github.com/AngleSharp/AngleSharp.Css>), a dependency of HtmlSanitizer. Licence: MIT.
+AngleSharp.Css 1.6.0 (<https://github.com/AngleSharp/AngleSharp.Css>), a dependency of HtmlSanitizer. Licence: MIT.
 
 ```text
 The MIT License (MIT)

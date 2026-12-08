@@ -61,7 +61,7 @@ jobs:
 
       # The page's JavaScript (src/MarkdownBlaze.Core/wwwroot/js) is plain ES modules with no build step; the
       # pure parts of it are tested with vitest over jsdom. package.json is only that test harness.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
           cache: npm
@@ -73,7 +73,7 @@ jobs:
   # never build it. Its own solution is built here, in Release (compiled differently, as above), with the debug
   # key: the signed packages are made by release.yml. The SDK and the workload are pinned as a pair and have to
   # be the same in release.yml: the MAUI packages in Directory.Packages.props are held at the version of the
-  # workload (workload set 10.0.403 is maui-android 10.0.110), because the workload supplies the platform packs
+  # workload (workload set 10.0.404 is maui-android 10.0.110), because the workload supplies the platform packs
   # the app is built against.
   android:
     name: build (android)
@@ -88,17 +88,17 @@ jobs:
 
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: "10.0.403"
+          dotnet-version: "10.0.404"
 
       # Temurin, not the Microsoft build of OpenJDK: the Android tasks read the JDK's version string and fail
       # (XA0033) on the Microsoft build's 21.0.x.0.y.
-      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "21"
 
       - name: Install the maui-android workload
-        run: dotnet workload install maui-android --version 10.0.403
+        run: dotnet workload install maui-android --version 10.0.404
 
       # The Android SDK on the runner lacks the platform and build tools the app is built against.
       - name: Install the Android SDK parts

@@ -271,7 +271,7 @@ jobs:
   # the secrets the job stops with an error. Like macOS it is allowed to fail without stopping the release, so
   # that desktop releases go on while the keystore is not set up; the release notes then say the APK is not in it.
   #
-  # The SDK and the workload are the pair ci.yml builds with (workload set 10.0.403 is maui-android 10.0.110, the
+  # The SDK and the workload are the pair ci.yml builds with (workload set 10.0.404 is maui-android 10.0.110, the
   # version the MAUI packages in Directory.Packages.props are held at).
   android:
     needs: setup
@@ -334,16 +334,16 @@ jobs:
 
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: "10.0.403"
+          dotnet-version: "10.0.404"
 
       # Temurin, not the Microsoft build of OpenJDK: the Android tasks fail (XA0033) on the latter's version string.
-      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "21"
 
       - name: Install the maui-android workload
-        run: dotnet workload install maui-android --version 10.0.403
+        run: dotnet workload install maui-android --version 10.0.404
 
       - name: Install the Android SDK parts
         run: >
@@ -493,7 +493,7 @@ jobs:
           cat release-header.md
 
       - name: Create GitHub release
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           tag_name: v${{ env.VERSION }}
           name: MarkdownBlaze ${{ env.VERSION }}

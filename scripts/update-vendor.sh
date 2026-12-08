@@ -20,8 +20,8 @@
 set -euo pipefail
 
 HIGHLIGHT_VERSION=11.12.0
-MERMAID_VERSION=12.1.0
-KATEX_VERSION=0.19.0
+MERMAID_VERSION=12.4.1
+KATEX_VERSION=0.19.1
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VENDOR="$ROOT/src/MarkdownBlaze.Core/wwwroot/vendor"
