@@ -17,8 +17,21 @@ internal sealed class FileWatcher : IDisposable
     /// </summary>
     private readonly Timer _debounce;
 
+    /// <summary>False: <see cref="Watch"/> watches nothing, and only <see cref="RaiseChanged"/> raises the event.</summary>
+    private readonly bool _watchFileSystem;
+
     public FileWatcher()
+        : this(watchFileSystem: true) { }
+
+    /// <summary>
+    /// With <paramref name="watchFileSystem"/> false the watcher never listens to the disk, for the tests
+    /// that write their documents and drive the reloads themselves: on macOS the file system reports the
+    /// creation or deletion a test has just made a moment late, and the reload that starts then replaces
+    /// the one the test is waiting for.
+    /// </summary>
+    internal FileWatcher(bool watchFileSystem)
     {
+        _watchFileSystem = watchFileSystem;
         _debounce = new Timer(_ => RaiseChanged(), state: null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
     }
 
@@ -28,6 +41,7 @@ internal sealed class FileWatcher : IDisposable
     {
         _watcher?.Dispose();
         _watcher = null;
+        if (!_watchFileSystem) return;
 
         var dir = Path.GetDirectoryName(path);
         if (dir is null || !Directory.Exists(dir)) return;

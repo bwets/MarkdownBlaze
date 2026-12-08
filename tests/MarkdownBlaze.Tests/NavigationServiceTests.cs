@@ -627,7 +627,7 @@ public sealed class NavigationServiceTests : IDisposable
             Dispatcher = new QueueDispatcher();
             Assets = new AssetScope();
             Shell = new FakeShellLauncher();
-            Watcher = new FileWatcher();
+            Watcher = new FileWatcher(watchFileSystem: false); // the tests drive the reloads themselves (RaiseChanged, ReloadAsync)
             History = new HistoryStore(dataFolder, debounce: TimeSpan.FromMinutes(5));
             Prefs = new PreferencesStore(dataFolder, debounce: TimeSpan.FromMinutes(5));
             Nav = new NavigationService(

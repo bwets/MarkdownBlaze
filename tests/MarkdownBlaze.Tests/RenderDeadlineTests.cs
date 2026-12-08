@@ -222,7 +222,9 @@ public sealed class RenderDeadlineTests : IDisposable
     private sealed class Sut : IDisposable
     {
         private readonly FakeDocumentRenderer? _fake;
-        private readonly FileWatcher _watcher = new();
+
+        /// <summary>Not listening to the disk: a late event from it would start a reload of its own.</summary>
+        private readonly FileWatcher _watcher = new(watchFileSystem: false);
 
         /// <summary>Makes the service over the fake renderer, or over <paramref name="own"/> when the test brings its own.</summary>
         public Sut(string dataFolder, IDocumentRenderer? own = null)
